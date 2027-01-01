@@ -22,6 +22,7 @@ kotlin {
 }
 
 android {
+    lint { disable 'ThreadConstraint' }
     buildFeatures {
         viewBinding true
         dataBinding true

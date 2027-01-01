@@ -80,7 +80,7 @@ class OpportunisticBLEScanner(var notificationService: NotificationService?) {
     private fun scanSettings(): ScanSettings? {
         return ScanSettings.Builder()
             .setScanMode(ScanSettings.SCAN_MODE_OPPORTUNISTIC)
-            .setLegacy(true)
+            .apply { if (android.os.Build.VERSION.SDK_INT >= 26) setLegacy(true) }
             .setCallbackType(ScanSettings.CALLBACK_TYPE_ALL_MATCHES)
             .setReportDelay(0)
             .build()
