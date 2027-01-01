@@ -21,7 +21,7 @@ data class ScanResultWrapper(val scanResult: ScanResult) {
     val rssi: ObservableField<Int> = ObservableField(scanResult.rssi) // This is so the image can update itself live
     var rssiValue: Int = scanResult.rssi
     var txPower: Int = scanResult.txPower
-    var isConnectable: Boolean = scanResult.isConnectable
+    var isConnectable: Boolean = (android.os.Build.VERSION.SDK_INT < 26 || scanResult.isConnectable)
     val deviceType = getDeviceType(scanResult)
     val uniqueIdentifier: String = getUniqueIdentifier(scanResult, deviceType)  // either public key or MAC-Address
     val alternativeIdentifier: String? = getAlternativeIdentifier(scanResult, deviceType) // null if not applicable for this tracker type

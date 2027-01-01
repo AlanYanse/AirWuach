@@ -109,7 +109,7 @@ data class BaseDevice(
         false,
         hearted = false,
         scanResult.let {
-            scanResult.isConnectable
+            (android.os.Build.VERSION.SDK_INT < 26 || scanResult.isConnectable)
         },
         scanResult.scanRecord?.getManufacturerSpecificData(76)?.get(2),
         LocalDateTime.now(),
